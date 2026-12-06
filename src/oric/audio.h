@@ -1,42 +1,45 @@
-#pragma once
+/*
+ * Sous-systeme Audio Oric Atmos (AY-3-8910 emu2149 + SDL2)
+ */
 
-#include <stdint.h>
+#ifndef ORIC_AUDIO_H
+#define ORIC_AUDIO_H
+
 #include <stdbool.h>
+#include <stdint.h>
+#include "config.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-#define AY38910_CLOCK    1000000
-#define SAMPLE_FREQUENCY 22050
+typedef enum {
+    AUDIO_OUT_HDMI = 0,
+    AUDIO_OUT_I2S  = 1,
+    AUDIO_OUT_PWM  = 2
+} AudioOutputMode;
 
+void    audioInit(int psgClock, int sampleRate);
+void    audioReset(void);
+void    audioShutdown(void);
+void    audioStepCycles(uint8_t cycles);
 
-bool audioInit(int psgClock, int sampleRate);
+void    audioSetOutputMode(uint8_t mode);
+uint8_t audioGetOutputMode(void);
 
-void audioShutdown(void);
+void    audioSetMute(bool mute);
+void    audioSetVolume(uint8_t percent);
+void    audioSetDcFilter(bool enable);
 
-
-/*
-    Appelé automatiquement par SDL
-*/
-void audioCallback(void *userdata,
-                   uint8_t *stream,
-                   int len);
-
-
-
-/*
-    Accès PSG
-    équivalent de ton Pico
-*/
 uint8_t audioReadPsg0(void);
+void    audioWritePsg0(uint16_t addr, uint8_t val);
 
-void audioWritePsg0(uint16_t addr, uint8_t val);
+uint8_t audioSize(void);
+void    audioSaveState(uint8_t *dst);
+void    audioLoadState(const uint8_t *src);
 
+#ifdef __cplusplus
+}
+#endif
 
-
-/*
-    Sauvegarde état PSG
-*/
-uint32_t audioSize(void);
-
-uint8_t *audioSave(void);
-
-void audioLoad(const uint8_t *buffer);
+#endif /* ORIC_AUDIO_H */
