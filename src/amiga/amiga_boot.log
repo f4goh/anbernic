@@ -1,0 +1,9 @@
+[BOOT] main start
+[BOOT] gui_init
+[BOOT] init_audio
+[BOOT] fixup_prefs
+[BOOT] memory_init
+[BOOT] custom_init
+[BOOT] init_m68k
+[BOOT] graphics_init
+[BOOT] start_program
